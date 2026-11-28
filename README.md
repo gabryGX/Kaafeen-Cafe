@@ -6,15 +6,29 @@ A café ordering bot for **Messenger and Instagram**, built in **n8n**. Customer
 
 ## How one DM becomes an order
 
+```mermaid
+flowchart TD
+  A[Messenger Trigger] --> C[Read Message]
+  B[Instagram Trigger] --> C
+  C --> D[Read Menu] --> E[Find Cart] --> F[Build AI Prompt] --> G[AI Read Order<br/>Gemini 2.5 Flash] --> H[Decide Reply<br/>prices and rules] --> R{Route Action}
+  R -->|confirm| O1[Order Row] --> O2[Save Order] --> O3[Close Cart] --> O4[Kitchen Alert<br/>Telegram] --> S
+  R -->|cart| C1[Cart Row] --> C2[Save Cart] --> S
+  R -->|clear| E1[Empty Cart Row] --> E2[Empty Cart] --> S
+  R -->|human| HU[Call a Human<br/>Telegram] --> S
+  R -->|reply| S
+  S[Send Reply<br/>Graph API] --> CD[Check Delivery]
 ```
-Messenger / Instagram Trigger → Read Message → Read Menu → Find Cart
-  → Build AI Prompt → AI Read Order (Gemini) → Decide Reply → Route Action
-        ├─ confirm → Order Row → Save Order → Close Cart → Kitchen Alert ┐
-        ├─ cart    → Cart Row → Save Cart ───────────────────────────────┤
-        ├─ clear   → Empty Cart Row → Empty Cart ────────────────────────┼→ Send Reply → Check Delivery
-        ├─ human   → Call a Human (Telegram) ────────────────────────────┤
-        └─ reply   ──────────────────────────────────────────────────────┘
-Kitchen form → Find Order → Check Order → Update Order → Message Customer
+
+## Kitchen status form
+
+```mermaid
+flowchart LR
+  K[Kitchen Update<br/>form] --> F1[Find Order] --> F2[Check Order] --> F3{Order OK?}
+  F3 -->|true| F4[Status Row] --> F5[Update Order] --> F6[Message Customer] --> F7{Delivered?}
+  F7 -->|true| F8[Done Page]
+  F7 -->|false| F9[Message Failed Page]
+  F6 -. error .-> F9
+  F3 -->|false| F10[Rejected Page]
 ```
 
 ## Business rules (in the `Decide Reply` code, not in the AI)
