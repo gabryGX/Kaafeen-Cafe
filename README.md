@@ -2,7 +2,7 @@
 
 A café ordering bot for **Messenger and Instagram**, built in **n8n**. Customers write in Arabic, English or Franco ("3ayez 2 latte"). **Gemini** reads what they mean, but **every price and total comes from a Google Sheet**, so the bot can never invent a price. The kitchen is alerted on **Telegram** and updates the customer from a form.
 
-**Live demo:** open `index.html` (GitHub Pages) · pick Messenger or Instagram and place an order.
+**Live demo:** https://gabrygx.github.io/Kaafeen-Cafe/ · pick Messenger or Instagram and place an order.
 
 ## How one DM becomes an order
 
